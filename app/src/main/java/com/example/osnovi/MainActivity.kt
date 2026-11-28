@@ -3,24 +3,23 @@
     import android.os.Bundle
     import androidx.activity.ComponentActivity
     import androidx.activity.compose.setContent
-    import androidx.compose.foundation.layout.Arrangement
-    import androidx.compose.foundation.layout.Column
-    import androidx.compose.foundation.layout.fillMaxSize
-    import androidx.compose.material3.Button
+    import androidx.compose.foundation.layout.padding
+    import androidx.compose.material.icons.Icons
+    import androidx.compose.material.icons.filled.Home
+    import androidx.compose.material.icons.filled.People
+    import androidx.compose.material3.ExperimentalMaterial3Api
+    import androidx.compose.material3.Icon
+    import androidx.compose.material3.NavigationBar
+    import androidx.compose.material3.NavigationBarItem
+    import androidx.compose.material3.Scaffold
     import androidx.compose.material3.Text
-    import androidx.compose.runtime.Composable
-    import androidx.compose.runtime.collectAsState
-    import androidx.compose.runtime.getValue
-    import androidx.compose.runtime.mutableStateOf
-    import androidx.compose.runtime.remember
-    import androidx.compose.ui.Alignment
+    import androidx.compose.material3.TopAppBar
+    import androidx.compose.material3.TopAppBarDefaults
     import androidx.compose.ui.Modifier
     import androidx.compose.ui.graphics.Color
-    import androidx.compose.ui.res.colorResource
-    import androidx.compose.ui.res.stringResource
-    import androidx.hilt.navigation.compose.hiltViewModel
     import androidx.lifecycle.ViewModel
     import androidx.lifecycle.viewModelScope
+    import androidx.navigation.compose.rememberNavController
     import com.example.osnovi.presentation.ui.UsersScreen
     import dagger.hilt.android.AndroidEntryPoint
     import dagger.hilt.android.lifecycle.HiltViewModel
@@ -31,6 +30,13 @@
     import kotlinx.coroutines.flow.asStateFlow
     import kotlinx.coroutines.launch
     import kotlin.collections.emptyList
+    import androidx.navigation.compose.NavHost
+    import androidx.navigation.compose.composable
+    import androidx.navigation.compose.currentBackStackEntryAsState
+    import com.example.osnovi.presentation.ui.CreateUser
+    import com.example.osnovi.presentation.ui.HomeScreen
+    import com.example.osnovi.presentation.ui.SplashScreen
+
 
     data class Student2(
         val name : String,
@@ -84,22 +90,96 @@
 
 
         val list = listOf(1,1,23,5)
+        @OptIn(ExperimentalMaterial3Api::class)
         override fun onCreate(savedInstanceState: Bundle?) {
             //val studentViewModel = StudentViewModel(GetStudentUseCase(StudentRepository()))
             super.onCreate(savedInstanceState)
             println("LIFECYCLE: onCreate")
 
             setContent {
-                val studentViewModel : StudentViewModel = hiltViewModel()
-                val students = studentViewModel.students.collectAsState()
+                val navController = rememberNavController()
+                val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+                Scaffold(
+                     topBar = {
+                         if(currentRoute != "splash") TopAppBar(
+                            title = {
+                                Text("Nasa aplikacija")
+                            },
+                            colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = Color(0xFF7054B61),
+                                titleContentColor = Color.White
+                            )
+                        )
+                    },
+                    bottomBar = {
+                        if(currentRoute != "splash")  NavigationBar() {
+                            NavigationBarItem(
+                                selected = currentRoute == "home",
+                                onClick = {
+                                    navController.navigate("home")
+                                },
+                                icon = {
+                                    Icon(Icons.Default.Home, contentDescription = null)
+                                },
+                                label = {
+                                    Text("Home")
+                                }
+                            )
+                            NavigationBarItem(
+                                selected = currentRoute == "users",
+                                onClick = {
+                                    navController.navigate("users")
+                                },
+                                icon = {
+                                    Icon(Icons.Default.People, contentDescription = null)
+                                },
+                                label = {
+                                    Text("Users")
+                                }
+                            )
+                        }
+                    }
+                ){ paddingValues ->
 
-                    UsersScreen()
+                    NavHost(
+                        navController = navController,
+                        startDestination = "splash",
+                        modifier  = Modifier.padding(paddingValues)
+                    ){
+                        composable("home"){
+                            HomeScreen()
+                        }
+                        composable("users") {
+                            UsersScreen(
+                                function = {  navController.navigate("create-user")
+                            })
+                        }
+                        composable("splash") {
+                            SplashScreen({
+                                navController.navigate("home")
+                            })
+                        }
+                        composable("create-user") {
+                            CreateUser({
+                                navController.navigate("users")
+                            })
+                        }
+                    }
+                }
+
+
+
+//                val studentViewModel : StudentViewModel = hiltViewModel()
+//                val students = studentViewModel.students.collectAsState()
+//
+//                Column(
+//                    modifier = Modifier.fillMaxSize(),
+//                    verticalArrangement = Arrangement.Center,
+//                    horizontalAlignment = Alignment.CenterHorizontally
+//                ) {
+
+                    //UsersScreen()
 //                    BlockingThread()
 ////                    Text(
 ////                        text = stringResource( R.string.naslov),
@@ -127,7 +207,7 @@
 //                    SecondCallback({
 //                        "Poziv callback-a"
 //                    })
-                }
+            //    }
 
                 }
             }

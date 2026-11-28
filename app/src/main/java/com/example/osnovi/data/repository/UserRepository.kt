@@ -1,6 +1,7 @@
 package com.example.osnovi.data.repository
 
 import com.example.osnovi.data.UserApi
+import com.example.osnovi.data.model.CreateUserRequest
 import com.example.osnovi.data.model.User
 import javax.inject.Inject
 import com.example.osnovi.data.model.State
@@ -19,4 +20,21 @@ class UserRepository @Inject constructor(
         }
 
     }
+
+    suspend fun createPost(request: CreateUserRequest) : State<User>{
+        try {
+            return State.Success(userApi.createPost(request))
+        } catch (e : Exception){
+            return State.Error("Greska pri povlacenju podataka")
+        }
+    }
+
+    suspend fun deleteUser(id : String) : State<Unit>{
+        try {
+            return State.Success(userApi.deleteUser(id))
+        } catch (e : Exception){
+            return State.Error("Greska pri brisanju podataka")
+        }
+    }
+
 }
