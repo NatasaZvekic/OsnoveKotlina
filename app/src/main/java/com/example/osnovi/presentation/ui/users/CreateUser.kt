@@ -1,4 +1,4 @@
-package com.example.osnovi.presentation.ui
+package com.example.osnovi.presentation.ui.users
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -17,11 +17,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.example.osnovi.Loading
 import com.example.osnovi.data.model.CreateUserRequest
 import com.example.osnovi.data.model.State
 import com.example.osnovi.presentation.viewmodel.UserViewModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 
 @Composable
 fun CreateUser(

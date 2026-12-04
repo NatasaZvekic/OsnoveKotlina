@@ -5,6 +5,7 @@
     import androidx.activity.compose.setContent
     import androidx.compose.foundation.layout.padding
     import androidx.compose.material.icons.Icons
+    import androidx.compose.material.icons.filled.Book
     import androidx.compose.material.icons.filled.Home
     import androidx.compose.material.icons.filled.People
     import androidx.compose.material3.ExperimentalMaterial3Api
@@ -20,7 +21,7 @@
     import androidx.lifecycle.ViewModel
     import androidx.lifecycle.viewModelScope
     import androidx.navigation.compose.rememberNavController
-    import com.example.osnovi.presentation.ui.UsersScreen
+    import com.example.osnovi.presentation.ui.users.UsersScreen
     import dagger.hilt.android.AndroidEntryPoint
     import dagger.hilt.android.lifecycle.HiltViewModel
     import jakarta.inject.Inject
@@ -33,9 +34,11 @@
     import androidx.navigation.compose.NavHost
     import androidx.navigation.compose.composable
     import androidx.navigation.compose.currentBackStackEntryAsState
-    import com.example.osnovi.presentation.ui.CreateUser
+    import com.example.osnovi.presentation.ui.users.CreateUser
     import com.example.osnovi.presentation.ui.HomeScreen
     import com.example.osnovi.presentation.ui.SplashScreen
+    import com.example.osnovi.presentation.ui.books.AddBookScreen
+    import com.example.osnovi.presentation.ui.books.BooksScreen
 
 
     data class Student2(
@@ -138,6 +141,18 @@
                                     Text("Users")
                                 }
                             )
+                            NavigationBarItem(
+                                selected = currentRoute == "books",
+                                onClick = {
+                                    navController.navigate("books")
+                                },
+                                icon = {
+                                    Icon(Icons.Default.Book, contentDescription = null)
+                                },
+                                label = {
+                                    Text("Books")
+                                }
+                            )
                         }
                     }
                 ){ paddingValues ->
@@ -164,6 +179,11 @@
                             CreateUser({
                                 navController.navigate("users")
                             })
+                        }
+                        composable(
+                            "books"
+                        ) {
+                            BooksScreen()
                         }
                     }
                 }

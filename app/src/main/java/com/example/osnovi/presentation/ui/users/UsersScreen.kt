@@ -1,4 +1,4 @@
-package com.example.osnovi.presentation.ui
+package com.example.osnovi.presentation.ui.users
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -91,7 +90,7 @@ fun UsersScreen(
                                 Column(
                                     modifier = Modifier.padding(16.dp)
                                 ) {
-                                    Text("${user.name} ${user.username}")
+                                    Text("${user.fullName}, ${user.address.city}")
                                     Spacer(modifier = Modifier.height(20.dp))
                                     Text("${user.email}")
                                 }

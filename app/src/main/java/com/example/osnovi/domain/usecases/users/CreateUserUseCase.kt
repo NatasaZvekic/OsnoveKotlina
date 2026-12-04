@@ -1,4 +1,4 @@
-package com.example.osnovi.domain.userusecase
+package com.example.osnovi.domain.usecases.users
 
 import com.example.osnovi.data.model.CreateUserRequest
 import com.example.osnovi.data.model.State
