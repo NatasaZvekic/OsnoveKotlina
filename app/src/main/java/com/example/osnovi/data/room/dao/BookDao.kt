@@ -16,4 +16,7 @@ interface BookDao {
     @Query("SELECT * FROM books")
     fun getAllBooks() : Flow<List<Book>>
 
+    @Query("SELECT * from books where title LIKE '%' || :query || '%'")
+    fun searchBooksByTitle(query : String) : Flow<List<Book>>
+
 }

@@ -6,6 +6,7 @@
     import androidx.compose.foundation.layout.padding
     import androidx.compose.material.icons.Icons
     import androidx.compose.material.icons.filled.Book
+    import androidx.compose.material.icons.filled.Category
     import androidx.compose.material.icons.filled.Home
     import androidx.compose.material.icons.filled.People
     import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,6 +40,8 @@
     import com.example.osnovi.presentation.ui.SplashScreen
     import com.example.osnovi.presentation.ui.books.AddBookScreen
     import com.example.osnovi.presentation.ui.books.BooksScreen
+    import com.example.osnovi.presentation.ui.categories.AddCategoryScreen
+    import com.example.osnovi.presentation.ui.categories.CategoriesScreen
 
 
     data class Student2(
@@ -153,6 +156,19 @@
                                     Text("Books")
                                 }
                             )
+
+                            NavigationBarItem(
+                                selected = currentRoute == "categories",
+                                onClick = {
+                                    navController.navigate("categories")
+                                },
+                                icon = {
+                                    Icon(Icons.Default.Category, contentDescription = null)
+                                },
+                                label = {
+                                    Text("Categories")
+                                }
+                            )
                         }
                     }
                 ){ paddingValues ->
@@ -183,7 +199,34 @@
                         composable(
                             "books"
                         ) {
-                            BooksScreen()
+                            BooksScreen(
+                                {
+                                    navController.navigate("create-book")
+                                }
+                            )
+                        }
+                        composable(
+                            "create-book"
+                        ){
+                            AddBookScreen(
+                                onBack = {
+                                    navController.navigate("books")
+                                }
+                            )
+                        }
+
+                        composable(
+                            "categories"
+                        ) {
+                            CategoriesScreen(onCreateCategory = {
+                                navController.navigate("create-category")
+                            })
+                        }
+
+                        composable("create-category") {
+                            AddCategoryScreen( onBack = {
+                                navController.navigate("categories")
+                            })
                         }
                     }
                 }

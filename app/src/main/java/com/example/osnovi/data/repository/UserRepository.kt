@@ -14,7 +14,14 @@ class UserRepository @Inject constructor(
 
     suspend fun getUsers() : State<List<User>>{
         try {
-            return State.Success(userApi.getUsers())
+            val response = userApi.getUsers()
+            if(response.isSuccessful){
+                return State.Success(response.body() ?: emptyList())
+            } else {
+                val statusCode = response.code() //404, 400, ,...
+                return State.Error("Greske: $statusCode")
+            }
+
         } catch (e : Exception){
             return State.Error("Greska pri povlacenju podataka")
         }

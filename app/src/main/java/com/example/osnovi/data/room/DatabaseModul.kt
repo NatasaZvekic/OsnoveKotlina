@@ -2,7 +2,10 @@ package com.example.osnovi.data.room
 
 import android.content.Context
 import androidx.room.Room
+import com.example.osnovi.data.repository.book.BookRepository
+import com.example.osnovi.data.repository.book.BookRepositoryImpl
 import com.example.osnovi.data.room.dao.BookDao
+import com.example.osnovi.data.room.dao.CategoryDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -23,7 +26,7 @@ object DatabaseModule {
             context,
             AppDatabase::class.java,
             "book_manager_database"
-        ).build()
+        ).fallbackToDestructiveMigration(false).build()
     }
 
     @Provides
@@ -32,5 +35,21 @@ object DatabaseModule {
         database: AppDatabase
     ): BookDao {
         return database.bookDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideCategoryDao(
+        database: AppDatabase
+    ): CategoryDao {
+        return database.categoryDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideBookRepository(
+        bookDao: BookDao
+    ): BookRepository {
+        return BookRepositoryImpl(bookDao)
     }
 }

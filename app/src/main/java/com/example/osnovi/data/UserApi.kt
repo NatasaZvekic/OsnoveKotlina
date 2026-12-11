@@ -8,11 +8,12 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.Response
 
 interface UserApi {
 
     @GET("users")
-    suspend fun getUsers() : List<User>
+    suspend fun getUsers() : Response<List<User>>
 
     @POST("users")
     suspend fun createPost(
